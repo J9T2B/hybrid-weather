@@ -1,0 +1,13 @@
+{
+  "domain": "hybrid_weather",
+  "name": "Hybrid Weather",
+  "codeowners": ["@DEIN_GITHUB_NAME"],
+  "config_flow": true,
+  "dependencies": ["weather", "sun"],
+  "documentation": "https://github.com/DEIN_GITHUB_NAME/hybrid-weather",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/DEIN_GITHUB_NAME/hybrid-weather/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,197 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hybrid Weather",
+        "description": "Verbindet die eigene Wetterstation mit einer externen Vorhersage. Zuerst Name und die Entität wählen, aus der die Vorhersage kommen soll.",
+        "data": {
+          "name": "Name",
+          "forecast_source": "Vorhersagequelle"
+        },
+        "data_description": {
+          "forecast_source": "Eine Wetter-Entität, zum Beispiel DWD, Met.no oder Open-Meteo. Leer lassen für rein lokalen Betrieb."
+        }
+      },
+      "sensors": {
+        "title": "Lokale Sensoren",
+        "description": "Passende Entitäten wurden soweit möglich vorausgewählt. Pflicht ist nur die Temperatur, alles Weitere verbessert die Genauigkeit.",
+        "data": {
+          "temperature": "Temperatur",
+          "humidity": "Luftfeuchtigkeit",
+          "pressure": "Luftdruck",
+          "dew_point": "Taupunkt",
+          "apparent_temperature": "Gefühlte Temperatur",
+          "wind_speed": "Windgeschwindigkeit",
+          "wind_gust": "Windböen",
+          "wind_bearing": "Windrichtung",
+          "rain_rate": "Niederschlagsintensität",
+          "precipitation": "Niederschlagsmenge",
+          "rain_binary": "Regenmelder",
+          "illuminance": "Beleuchtungsstärke oder Globalstrahlung",
+          "uv_index": "UV-Index",
+          "visibility": "Sichtweite",
+          "cloud_coverage": "Bewölkungsgrad",
+          "lightning": "Blitzanzahl"
+        },
+        "data_description": {
+          "illuminance": "Dient der Bewölkungsermittlung. Lux und W/m² werden beide erkannt.",
+          "cloud_coverage": "Falls vorhanden, hat dieser Wert Vorrang vor der Solarberechnung und wirkt auch nachts."
+        }
+      },
+      "air": {
+        "title": "Luftqualität",
+        "description": "Optional. Aus den Schadstoffwerten entstehen zwei zusätzliche Sensoren mit Index und Bewertung. Ozon wird zusätzlich in die Wetter-Entität übernommen.",
+        "data": {
+          "pm25": "Feinstaub PM2.5",
+          "pm10": "Feinstaub PM10",
+          "pm1": "Feinstaub PM1",
+          "no2": "Stickstoffdioxid NO₂",
+          "o3": "Ozon O₃",
+          "so2": "Schwefeldioxid SO₂",
+          "co": "Kohlenmonoxid CO",
+          "co2": "Kohlendioxid CO₂",
+          "voc": "Flüchtige organische Verbindungen",
+          "aqi_scale": "Indexskala"
+        },
+        "data_description": {
+          "o3": "Wird als einziger Schadstoff direkt von der Wetter-Entität unterstützt.",
+          "aqi_scale": "UBA ist der Index des Umweltbundesamts mit fünf Stufen, EAQI der europäische mit sechs."
+        }
+      },
+      "logic": {
+        "title": "Logik",
+        "description": "Festlegen, wie die aktuelle Wetterlage bestimmt wird und ob lokale Kurzfristprognosen das Modell überschreiben.",
+        "data": {
+          "condition_mode": "Herkunft der Wetterlage",
+          "condition_sensor": "Wetterlagen-Sensor",
+          "nowcast_sensor": "Kurzfristprognose (z. B. Zambretti)",
+          "nowcast_hours": "Gilt für die nächsten",
+          "midcast_sensor": "Mittelfristprognose (z. B. Sager)",
+          "midcast_hours": "Gilt bis",
+          "temp_bias": "Vorhersagetemperatur korrigieren",
+          "bias_hours": "Korrektur klingt aus über",
+          "bias_max": "Maximale Korrektur",
+          "update_interval": "Vorhersage aktualisieren alle"
+        },
+        "data_description": {
+          "condition_mode": "Lokal berechnet nutzt Regen, Globalstrahlung und Sonnenstand aus den eigenen Sensoren.",
+          "temp_bias": "Verschiebt die nächsten Vorhersagestunden um die Differenz zwischen eigener Messung und Modellwert."
+        }
+      }
+    },
+    "error": {
+      "condition_sensor_required": "Für diesen Modus bitte einen Sensor auswählen."
+    },
+    "abort": {
+      "already_configured": "Diese Konfiguration existiert bereits."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hybrid Weather",
+        "data": {
+          "name": "Name",
+          "forecast_source": "Vorhersagequelle"
+        }
+      },
+      "sensors": {
+        "title": "Lokale Sensoren",
+        "data": {
+          "temperature": "Temperatur",
+          "humidity": "Luftfeuchtigkeit",
+          "pressure": "Luftdruck",
+          "dew_point": "Taupunkt",
+          "apparent_temperature": "Gefühlte Temperatur",
+          "wind_speed": "Windgeschwindigkeit",
+          "wind_gust": "Windböen",
+          "wind_bearing": "Windrichtung",
+          "rain_rate": "Niederschlagsintensität",
+          "precipitation": "Niederschlagsmenge",
+          "rain_binary": "Regenmelder",
+          "illuminance": "Beleuchtungsstärke oder Globalstrahlung",
+          "uv_index": "UV-Index",
+          "visibility": "Sichtweite",
+          "cloud_coverage": "Bewölkungsgrad",
+          "lightning": "Blitzanzahl"
+        }
+      },
+      "air": {
+        "title": "Luftqualität",
+        "data": {
+          "pm25": "Feinstaub PM2.5",
+          "pm10": "Feinstaub PM10",
+          "pm1": "Feinstaub PM1",
+          "no2": "Stickstoffdioxid NO₂",
+          "o3": "Ozon O₃",
+          "so2": "Schwefeldioxid SO₂",
+          "co": "Kohlenmonoxid CO",
+          "co2": "Kohlendioxid CO₂",
+          "voc": "Flüchtige organische Verbindungen",
+          "aqi_scale": "Indexskala"
+        }
+      },
+      "logic": {
+        "title": "Logik",
+        "data": {
+          "condition_mode": "Herkunft der Wetterlage",
+          "condition_sensor": "Wetterlagen-Sensor",
+          "nowcast_sensor": "Kurzfristprognose (z. B. Zambretti)",
+          "nowcast_hours": "Gilt für die nächsten",
+          "midcast_sensor": "Mittelfristprognose (z. B. Sager)",
+          "midcast_hours": "Gilt bis",
+          "temp_bias": "Vorhersagetemperatur korrigieren",
+          "bias_hours": "Korrektur klingt aus über",
+          "bias_max": "Maximale Korrektur",
+          "update_interval": "Vorhersage aktualisieren alle"
+        }
+      }
+    },
+    "error": {
+      "condition_sensor_required": "Für diesen Modus bitte einen Sensor auswählen."
+    }
+  },
+  "selector": {
+    "condition_mode": {
+      "options": {
+        "local": "Lokal aus Sensoren berechnet",
+        "source": "Von der Vorhersagequelle übernehmen",
+        "sensor": "Aus einem eigenen Sensor"
+      }
+    },
+    "aqi_scale": {
+      "options": {
+        "uba": "UBA (Umweltbundesamt, 5 Stufen)",
+        "eaqi": "EAQI (europäisch, 6 Stufen)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "air_quality_index": {
+        "name": "Luftqualitätsindex"
+      },
+      "air_quality_level": {
+        "name": "Luftqualität",
+        "state": {
+          "very_good": "Sehr gut",
+          "good": "Gut",
+          "fair": "Ausreichend",
+          "moderate": "Mäßig",
+          "poor": "Schlecht",
+          "very_poor": "Sehr schlecht",
+          "extremely_poor": "Extrem schlecht"
+        }
+      },
+      "co2_level": {
+        "name": "CO₂-Einordnung",
+        "state": {
+          "background": "Hintergrundniveau",
+          "slightly_elevated": "Leicht erhöht",
+          "elevated": "Erhöht",
+          "high": "Hoch"
+        }
+      }
+    }
+  }
+}

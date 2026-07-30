@@ -1,0 +1,197 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hybrid Weather",
+        "description": "Combine your own weather station with an external forecast. First choose a name and the entity the forecast should come from.",
+        "data": {
+          "name": "Name",
+          "forecast_source": "Forecast source"
+        },
+        "data_description": {
+          "forecast_source": "A weather entity, for example DWD, Met.no or Open-Meteo. Leave empty to use local data only."
+        }
+      },
+      "sensors": {
+        "title": "Local sensors",
+        "description": "Matching entities have been pre-selected where possible. Only the temperature is required; everything else improves accuracy.",
+        "data": {
+          "temperature": "Temperature",
+          "humidity": "Humidity",
+          "pressure": "Air pressure",
+          "dew_point": "Dew point",
+          "apparent_temperature": "Apparent temperature",
+          "wind_speed": "Wind speed",
+          "wind_gust": "Wind gusts",
+          "wind_bearing": "Wind direction",
+          "rain_rate": "Rain rate",
+          "precipitation": "Precipitation amount",
+          "rain_binary": "Rain detector",
+          "illuminance": "Illuminance or solar radiation",
+          "uv_index": "UV index",
+          "visibility": "Visibility",
+          "cloud_coverage": "Cloud coverage",
+          "lightning": "Lightning count"
+        },
+        "data_description": {
+          "illuminance": "Used to derive cloud cover. Lux and W/m² are both accepted.",
+          "cloud_coverage": "If available, this takes precedence over the solar calculation and also works at night."
+        }
+      },
+      "air": {
+        "title": "Air quality",
+        "description": "Optional. The pollutant readings create two additional sensors with index and rating. Ozone is also passed into the weather entity.",
+        "data": {
+          "pm25": "Particulates PM2.5",
+          "pm10": "Particulates PM10",
+          "pm1": "Particulates PM1",
+          "no2": "Nitrogen dioxide NO₂",
+          "o3": "Ozone O₃",
+          "so2": "Sulphur dioxide SO₂",
+          "co": "Carbon monoxide CO",
+          "co2": "Carbon dioxide CO₂",
+          "voc": "Volatile organic compounds",
+          "aqi_scale": "Index scale"
+        },
+        "data_description": {
+          "o3": "The only pollutant the weather entity supports directly.",
+          "aqi_scale": "UBA is the German index with five levels, EAQI the European one with six."
+        }
+      },
+      "logic": {
+        "title": "Logic",
+        "description": "Decide how the current condition is determined and whether local short-term forecasts should override the model.",
+        "data": {
+          "condition_mode": "Condition source",
+          "condition_sensor": "Condition sensor",
+          "nowcast_sensor": "Short-term forecast (e.g. Zambretti)",
+          "nowcast_hours": "Applies to the next",
+          "midcast_sensor": "Medium-term forecast (e.g. Sager)",
+          "midcast_hours": "Applies up to",
+          "temp_bias": "Correct forecast temperature",
+          "bias_hours": "Correction fades out over",
+          "bias_max": "Maximum correction",
+          "update_interval": "Forecast refresh"
+        },
+        "data_description": {
+          "condition_mode": "Calculated locally uses rain, solar radiation and sun position from your sensors.",
+          "temp_bias": "Shifts the next forecast hours by the difference between your measurement and the model."
+        }
+      }
+    },
+    "error": {
+      "condition_sensor_required": "Please select a sensor for this mode."
+    },
+    "abort": {
+      "already_configured": "This configuration already exists."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hybrid Weather",
+        "data": {
+          "name": "Name",
+          "forecast_source": "Forecast source"
+        }
+      },
+      "sensors": {
+        "title": "Local sensors",
+        "data": {
+          "temperature": "Temperature",
+          "humidity": "Humidity",
+          "pressure": "Air pressure",
+          "dew_point": "Dew point",
+          "apparent_temperature": "Apparent temperature",
+          "wind_speed": "Wind speed",
+          "wind_gust": "Wind gusts",
+          "wind_bearing": "Wind direction",
+          "rain_rate": "Rain rate",
+          "precipitation": "Precipitation amount",
+          "rain_binary": "Rain detector",
+          "illuminance": "Illuminance or solar radiation",
+          "uv_index": "UV index",
+          "visibility": "Visibility",
+          "cloud_coverage": "Cloud coverage",
+          "lightning": "Lightning count"
+        }
+      },
+      "air": {
+        "title": "Air quality",
+        "data": {
+          "pm25": "Particulates PM2.5",
+          "pm10": "Particulates PM10",
+          "pm1": "Particulates PM1",
+          "no2": "Nitrogen dioxide NO₂",
+          "o3": "Ozone O₃",
+          "so2": "Sulphur dioxide SO₂",
+          "co": "Carbon monoxide CO",
+          "co2": "Carbon dioxide CO₂",
+          "voc": "Volatile organic compounds",
+          "aqi_scale": "Index scale"
+        }
+      },
+      "logic": {
+        "title": "Logic",
+        "data": {
+          "condition_mode": "Condition source",
+          "condition_sensor": "Condition sensor",
+          "nowcast_sensor": "Short-term forecast (e.g. Zambretti)",
+          "nowcast_hours": "Applies to the next",
+          "midcast_sensor": "Medium-term forecast (e.g. Sager)",
+          "midcast_hours": "Applies up to",
+          "temp_bias": "Correct forecast temperature",
+          "bias_hours": "Correction fades out over",
+          "bias_max": "Maximum correction",
+          "update_interval": "Forecast refresh"
+        }
+      }
+    },
+    "error": {
+      "condition_sensor_required": "Please select a sensor for this mode."
+    }
+  },
+  "selector": {
+    "condition_mode": {
+      "options": {
+        "local": "Calculated locally from sensors",
+        "source": "Taken from the forecast source",
+        "sensor": "From a separate sensor"
+      }
+    },
+    "aqi_scale": {
+      "options": {
+        "uba": "UBA (German, 5 levels)",
+        "eaqi": "EAQI (European, 6 levels)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "air_quality_index": {
+        "name": "Air quality index"
+      },
+      "air_quality_level": {
+        "name": "Air quality",
+        "state": {
+          "very_good": "Very good",
+          "good": "Good",
+          "fair": "Fair",
+          "moderate": "Moderate",
+          "poor": "Poor",
+          "very_poor": "Very poor",
+          "extremely_poor": "Extremely poor"
+        }
+      },
+      "co2_level": {
+        "name": "CO₂ level",
+        "state": {
+          "background": "Background",
+          "slightly_elevated": "Slightly elevated",
+          "elevated": "Elevated",
+          "high": "High"
+        }
+      }
+    }
+  }
+}
